@@ -54,12 +54,12 @@ public class ColorChange : MonoBehaviour
 
     private void OnEnable()
     {
-        changeF.action.started += ChangeColor; // Alla pressione del tasto cambia colore
+        changeF.action.started += ChangeColor; 
     }
 
     private void OnDisable()
     {
-        changeF.action.started -= ChangeColor; // Non chiamare più il metodo una volta iniziata l'azione
+        changeF.action.started -= ChangeColor; 
     }
 
 
@@ -77,33 +77,6 @@ public class ColorChange : MonoBehaviour
 
 
         // ritorna al colore bianco una volta disattivata la torcia
-
-
-        hits = Physics.RaycastAll(transform.position, transform.forward, torchRange);
-/*
-        // Prima resettiamo tutti i fiori visti l'ultima volta
-        foreach (var flower in FindObjectsOfType<Flower_disolve>())
-        {
-            flower.ResetDissolve();
-        }
-*/
-
-        // Poi aggiorniamo i fiori attualmente colpiti dalla torcia
-        foreach (var hit in hits)
-        {
-            if (hits[0].collider.tag == "YellowFlower")
-            {
-                Debug.Log("Fratm");
-                float distance = Vector3.Distance(transform.position, hit.point);
-                float dissolveThreshold = Mathf.Clamp01(1 - (distance / maxDissolveDistance));
-                Flower_disolve flower = hit.collider.GetComponent<Flower_disolve>();
-                if (flower != null)
-                {
-                    Debug.Log("Fratm Gino");
-                    flower.Dissolve(dissolveThreshold * dissolveSpeed * Time.deltaTime);
-                }
-            }
-        }
     }
 
 
@@ -112,7 +85,7 @@ public class ColorChange : MonoBehaviour
     {
 
         if (flashlight.activeInHierarchy && !GameManager.Instance.IsPaused && !GameManager.Instance.IsInventoryShown && !GameManager.Instance.ControlsInfoPanel.isActiveAndEnabled) 
-        {  // esegui il cambio colore solo se il gioco non è in "pausa"
+        {  // esegui il cambio colore solo se il gioco non Ã¨ in "pausa"
 
             int nextIndex = (index + 1) % flashlightColor.Length; // alla pressione di F scorri al colore successivo dell'array
             

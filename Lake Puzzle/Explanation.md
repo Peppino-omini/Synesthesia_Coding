@@ -1,5 +1,5 @@
-#C# scripts managing the lake puzzle in Synesthesia from interaction to controlling the boat. Scripts use ULTIMATE HORROR FPS KIT libraries and attributes which helped
-create the puzzle system as a whole. 
+# C# scripts managing the lake puzzle in Synesthesia from interaction to controlling the boat. Scripts use ULTIMATE HORROR FPS KIT libraries and attributes which helped create the puzzle system as a whole. 
+
 
 The main goal of the minigame is to get the greenlens across the lake avoiding obstacles and enemies (the fish) and then get back to the pier to win.
 

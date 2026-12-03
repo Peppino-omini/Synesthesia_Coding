@@ -1,31 +1,53 @@
-# C# scripts managing the lake puzzle in Synesthesia from interaction to controlling the boat. Scripts use ULTIMATE HORROR FPS KIT libraries and attributes which helped create the puzzle system as a whole. 
+# Lake Puzzle – Script Explanation
 
+C# scripts that manage the Lake Puzzle minigame in *Synesthesia*, from the first interaction to boat control.
+The puzzle is built on top of the **Ultimate Horror FPS Kit (UHFPS)**, whose classes and attributes provide the base puzzle system.
 
-The main goal of the minigame is to get the greenlens across the lake avoiding obstacles and enemies (the fish) and then get back to the pier to win.
+## Goal of the minigame
 
+The player steers a boat across the lake with the flashlight, avoiding obstacles and the enemy fish, picks up the **green lens** and brings it back to the pier to win.
 
-LAKE PUZZLE:
-It manages the init,restart and completion of the puzzle. It derives from PuzzleBase which is part of the UHFPS kit that lets you interact with an object or collider in order to start a puzzle and switch to puzzle camera disabling the character controls. LakePuzzle also starts a tutorial when the player first interacts and when it's completed it saves a PlayerPrefs so that it won't repeat with next interactions.
+---
 
-- Developed following system with raycast: boat will follow the point hit by the flashlight;
-- Boat reacts to obstacles and sinks when lives are over
-- Boat sinks if rotation angle is too wide and it is performed fast
+## LakePuzzle.cs
 
-BOAT COLLISION:
-It manages the collision with obstacles and depending on which obstacle was hit the boat will lose less or more lives. if it's bouncing because an obstacle was hit, then LakePuzzle won't let the boat move until the bounce is stopped with a timer. It also resets the velocity to 0 to avoid movement changes. 
+Manages the initialization, restart and completion of the puzzle.
+It derives from `PuzzleBase`, a UHFPS class that lets the player start a puzzle by interacting with an object or collider. This switches to the puzzle camera and disables the character controls.
 
-- Developed different collisions and interaction (lilies will fall down if hit and will reset after a certain amount of time)
-- Communicates with the manager (LakePuzzle) in order to stop or control the movement of the boat
+On the first interaction it starts an interactive tutorial. When the tutorial is completed, a `PlayerPrefs` key is saved so that it is not shown again on later interactions.
 
-GREEN LENS:
-if the boat enters the green lens object collider, it will allow to get the object on the boat. It communicates with LakePuzzle so that if the boat reaches the pier with the lens, the player will win the minigame. Once got the lens, all the waterlilies will rise to water surface to make the puzzle harder.
+- **Raycast-based steering:** the boat rotates towards the point hit by the flashlight beam
+- **Obstacle handling:** the boat reacts to obstacles and sinks when it runs out of lives
+- **Capsize mechanic:** the boat sinks if it turns too sharply and too fast, detected through its angular velocity
+- **Restart logic:** resets the boat, the lives UI, the green lens and the water lilies after a game over
 
-LILY TIMER:
-Simple script managing the position and gravity of single groups of waterlilies. When hit by the boat, they will fall down and will come back to their start position after timer ends.
+## BoatCollision.cs
 
-FISH AI:
-This script uses Unity AI in order to set the navigation logic of the enemy. The fish will just follow a path if the player is not trying to complete the puzzle, otherwhise it will follow the boat in order to hit it.
+Handles collisions with obstacles. Each obstacle type (branches, rocks, logs, water lilies) removes a different number of lives, configurable from the Inspector.
 
-- Used NavMesh logic
-- Developed Navigation and enemy AI logic
+When an obstacle is hit, the boat bounces back. While it is bouncing, `LakePuzzle` blocks the boat's movement until a timer stops the bounce, and the velocity is reset to zero to avoid unwanted movement.
 
+- **Multiple collision types:** water lilies sink when hit and return to their position after a set time
+- **Dirty water:** entering dirty water halves the boat's speed, which is restored on exit
+- **Manager communication:** sends information to `LakePuzzle` to stop or control the boat's movement and to trigger the win condition at the pier
+
+## GreenLens.cs
+
+When the boat enters the green lens trigger, the lens is placed on the boat.
+The script communicates with `LakePuzzle` so that the player wins by reaching the pier with the lens.
+
+Once the lens is collected, all sunken water lilies rise back to the surface, making the way back harder.
+
+## LilyTimer.cs
+
+Manages the position and gravity of each group of water lilies.
+When hit by the boat, a lily sinks and returns to its starting position once its timer runs out.
+
+## FishAI.cs
+
+Uses Unity's **NavMesh** system to drive the enemy.
+While the puzzle is not active, the fish moves between random stop positions near its spawn point. Once the player starts the puzzle, it chases the boat and damages it on contact.
+
+- **NavMeshAgent:** pathfinding and movement
+- **Enemy behavior:** separate patrol and chase states
+- **Visual feedback:** an outline highlights the fish only while it is chasing
